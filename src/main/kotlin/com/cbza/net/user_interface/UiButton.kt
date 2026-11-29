@@ -1,12 +1,27 @@
 package com.cbza.net.user_interface
 
-class UiButton(var x: Int, var y: Int, val width: Int, val height: Int, val label: String, val onClick: () -> Unit) {
-    // TODO 1: isHovered(mouseX, mouseY): Boolean
-    // hint: is the mouse inside the rectangle? (4 comparisons, think about < vs <=)
+import com.cbza.net.api.cushion.RenderContext
+import com.cbza.net.config.SettingDraw
+import com.cbza.net.utility.ColorCatalog
+import com.cbza.net.utility.rendering.Render2D
+import com.cbza.net.utility.rendering.Render2D.width
+import java.awt.Color
 
-    // TODO 2: render(ctx: RenderContext, mouseX: Int, mouseY: Int)
-    // hint: draw a filled rect, pick a different color when hovered, then draw the label
+class UiButton(val label: String, var x: Int, var y: Int, val w: Int, val h: Int, val onClick: () -> Unit) {
 
-    // TODO 3: click(mouseX: Int, mouseY: Int): Boolean
-    // hint: if hovered, run onClick. Return true if you used the click, false if not
+    fun contains(mx: Int, my: Int): Boolean = mx in x..(x + w) && my in y..(y + h)
+
+    fun click(mx: Int, my: Int): Boolean {
+        if (contains(mx, my)) {
+            onClick()
+            return true
+        }
+        return false
+    }
+
+    fun draw(ctx: RenderContext, mouseX: Int, mouseY: Int) {
+        val color = if (contains(mouseX, mouseY)) ColorCatalog.SELECTED_HOVER else ColorCatalog.UNSELECTED_HOVER
+        Render2D.drawRect(ctx, x, y, w, h, Color(color, true))
+        SettingDraw.text(ctx, label, x + (w - label.width()) / 2, y, h)
+    }
 }

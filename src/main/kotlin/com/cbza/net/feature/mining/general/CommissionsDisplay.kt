@@ -63,8 +63,8 @@ object CommissionsDisplay {
                 val namePrefix = "$name: "
 
                 graphics.text(mc.font, namePrefix, ux, y, nameColor, true)
-                val valueX = ux + mc.font.width(namePrefix)
-                val progress: Float = if (value == "DONE") {
+                    val valueX = ux + mc.font.width(namePrefix)
+                    val progress: Float = if (value == "DONE") {
                     1f
                 } else {
                     val number = value.removeSuffix("%").toFloatOrNull() ?: 0f

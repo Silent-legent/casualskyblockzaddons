@@ -16,16 +16,53 @@ import com.cbza.net.api.cushion.Minecraft
 import com.cbza.net.api.cushion.KeyEvent
 import com.cbza.net.api.cushion.ChatComponent
 import com.cbza.net.api.cushion.Identifier
+import com.cbza.net.api.cushion.isLeftClick
+import com.cbza.net.user_interface.UiButton
 
-import net.minecraft.client.gui.components.Button
 import net.minecraft.util.ARGB
 
 class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
 
-    val mc = Minecraft.getInstance()
-
     private data class HudBounds(val x: Int, val y: Int, val w: Int, val h: Int) {
         fun contains(mx: Int, my: Int): Boolean = mx in x..(x + w) && my in y..(y + h)
+    }
+
+    private val resetButton = UiButton("Reset positions", 0, 0, 100, 14) {
+        resetPositions()
+    }
+
+    private fun resetPositions() {
+        config.misc.hudLayerOrder = mutableListOf("commission_display", "puff_kill_announcer", "ability_announcer", "nucleus_map", "player_inventory", "Pest_Timer")
+
+        // --- General ---
+        config.general.playerInventoryPos.x = -1
+        config.general.playerInventoryPos.y = -1
+        config.general.playerInventoryPos.scale = 1.0f
+
+        // --- Mining ---
+        config.mining.nucleusMapPos.x = 0
+        config.mining.nucleusMapPos.y = 0
+        config.mining.nucleusMapPos.scale = 1.0f
+
+        config.mining.miningAbilityAnnouncerPos.x = -1
+        config.mining.miningAbilityAnnouncerPos.y = -1
+        config.mining.miningAbilityAnnouncerPos.scale = 3.5f
+
+        config.mining.commissionDisplayPos.x = 0
+        config.mining.commissionDisplayPos.y = 100
+        config.mining.commissionDisplayPos.scale = 1.0f
+
+        // --- Farming ---
+        config.farming.pestKillTimerPos.x = -1
+        config.farming.pestKillTimerPos.y = -1
+        config.farming.pestKillTimerPos.scale = 3.5f
+
+        // --- Rift ---
+        config.rift.puffKillAnnouncerPos.x = -1
+        config.rift.puffKillAnnouncerPos.y = -1
+        config.rift.puffKillAnnouncerPos.scale = 3.5f
+
+        ModConfig.save()
     }
 
     private fun getBounds(name: String): HudBounds? {
@@ -103,46 +140,10 @@ class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
 
     override fun isPauseScreen(): Boolean = false
 
-    override fun init() {
-        super.init()
-        val resetButton = Button.builder(ChatComponent.literal("Reset Positions")) {
-
-            config.misc.hudLayerOrder = mutableListOf("commission_display", "puff_kill_announcer", "ability_announcer", "nucleus_map", "player_inventory", "Pest_Timer")
-
-            // --- General ---
-            config.general.playerInventoryPos.x = -1
-            config.general.playerInventoryPos.y = -1
-            config.general.playerInventoryPos.scale = 1.0f
-
-            // --- Mining ---
-            config.mining.nucleusMapPos.x = 0
-            config.mining.nucleusMapPos.y = 0
-            config.mining.nucleusMapPos.scale = 1.0f
-
-            config.mining.miningAbilityAnnouncerPos.x = -1
-            config.mining.miningAbilityAnnouncerPos.y = -1
-            config.mining.miningAbilityAnnouncerPos.scale = 3.5f
-
-            config.mining.commissionDisplayPos.x = 0
-            config.mining.commissionDisplayPos.y = 100
-            config.mining.commissionDisplayPos.scale = 1.0f
-
-            // --- Farming ---
-            config.farming.pestKillTimerPos.x = -1
-            config.farming.pestKillTimerPos.y = -1
-            config.farming.pestKillTimerPos.scale = 3.5f
-
-            // --- Rift ---
-            config.rift.puffKillAnnouncerPos.x = -1
-            config.rift.puffKillAnnouncerPos.y = -1
-            config.rift.puffKillAnnouncerPos.scale = 3.5f
-
-            ModConfig.save()
-        }.bounds(width / 2 - 50, height - 30, 100, 20).build()
-        addRenderableWidget(resetButton)
-    }
-
     override fun extractRenderState(context: RenderContext, mouseX: Int, mouseY: Int, delta: Float) {
+        resetButton.x = width / 2 - 50
+        resetButton.y = height - 30
+
         context.fillGradient(0, 0, width, height, 0x90101010.toInt(), 0x90151515.toInt())
 
         lastMouseX = mouseX
@@ -301,6 +302,7 @@ class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
         }
 
         context.text(this.font, "Drag to move, scroll to resize. Hover + Shift/Ctrl to reorder layers. ESC to close and save.", 10, height - 40, 0xFFFFFFFF.toInt(), true)
+        resetButton.draw(context, mouseX, mouseY)
 
         super.extractRenderState(context, mouseX, mouseY, delta)
     }
@@ -362,6 +364,8 @@ class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
     override fun mouseDragged(event: MouseButtonEvent, dragX: Double, dragY: Double): Boolean {
         val mx = event.x().toInt()
         val my = event.y().toInt()
+
+        if (event.isLeftClick() && resetButton.click(mx, my)) return true
 
         when (draggingElement) {
             "player_inventory" -> {

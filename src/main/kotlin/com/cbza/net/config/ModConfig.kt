@@ -2,9 +2,7 @@ package com.cbza.net.config
 
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
-
 import net.fabricmc.loader.api.FabricLoader
-
 import java.nio.file.Files
 import java.nio.file.Path
 
@@ -13,6 +11,7 @@ class ModConfig {
 	var firstTimeUsing = false
 
 	var misc = Misc()
+	var mod = Mod()
 	var general = General()
 	var mining = Mining()
 	var dungeons = Dungeons()
@@ -21,6 +20,7 @@ class ModConfig {
 
 	class Misc {
 		var panels: MutableMap<String, PanelState> = mutableMapOf()
+		var popup = PopupState()
 		var panelOrder: MutableList<String> = mutableListOf()
 		var hudLayerOrder: MutableList<String> = mutableListOf(
 			"ability_announcer",
@@ -29,6 +29,21 @@ class ModConfig {
 			"nucleus_map",
 			"player_inventory",
 		)
+	}
+
+	class Mod {
+		var testSlider = 0
+		var testSliderStep = 0
+		var testInput = 0
+		var testKeybind = 0
+		var testText = "a"
+		var testToggle = true
+		var testDropdown = "This"
+		var testAccent = "Mint"
+		var theme = true
+
+		var themes = true
+		var configTheme = "Mint"
 	}
 
 	class General {
@@ -62,6 +77,9 @@ class ModConfig {
 		var mimicChest = true
 		var mimicChestRadius = 16
 		var mimicChestCheckTimer = 10
+		var testText: String = ""
+		var accent: String = "Mint"
+		var theme: String = "Dark"
 	}
 
 	class Farming {

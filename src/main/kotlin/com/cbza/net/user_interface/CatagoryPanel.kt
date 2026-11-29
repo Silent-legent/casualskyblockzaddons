@@ -15,7 +15,7 @@ object CategoryPanel {
     fun draw(ctx: RenderContext, category: ConfigCategory, x: Int, y: Int, width: Int, titleH: Int, rowH: Int, folded: Boolean, mouseX: Int, mouseY: Int, active: Boolean) {
 
         val titleHovered = active && mouseX in x..(x + width) && mouseY in y..(y + titleH)
-        val titleColor = if (titleHovered) ColorCatalog.UNSELECTED_HOVER1 else ColorCatalog.UNSELECTED1
+        val titleColor = if (titleHovered) ColorCatalog.UNSELECTED_HOVER else ColorCatalog.UNSELECTED
 
         Render2D.drawRect(ctx, x, y, width, titleH, Color(titleColor, true))
 
@@ -27,16 +27,16 @@ object CategoryPanel {
 
                 val hovered = active && mouseX in x..(x + width) && mouseY in top..(top + rowH)
                 val color = when {
-                    enabled && hovered -> ColorCatalog.SELECTED_HOVER1
-                    enabled -> ColorCatalog.SELECTED1
-                    hovered -> ColorCatalog.UNSELECTED_HOVER1
-                    else -> ColorCatalog.UNSELECTED1
+                    enabled && hovered -> ColorCatalog.SELECTED_HOVER
+                    enabled -> ColorCatalog.SELECTED
+                    hovered -> ColorCatalog.UNSELECTED_HOVER
+                    else -> ColorCatalog.UNSELECTED
                 }
 
                 Render2D.drawRect(ctx, x, top, width, rowH, Color(color, true))
 
                 if (enabled) {
-                    Render2D.drawRect(ctx, x, top, 3, rowH, Color(ColorCatalog.LINECOLOR1, true))
+                    Render2D.drawRect(ctx, x, top, 3, rowH, Color(ColorCatalog.LINECOLOR, true))
                 }
                 val lineHeight = 6f
                 val scale = rowH / 15f //19
@@ -47,6 +47,15 @@ object CategoryPanel {
                 val scaledTextWidth = entry.label.width() * scale
                 val textX = (x) + ((width) - scaledTextWidth) / 2
                 Render2D.drawString(ctx, entry.label, (textX / scale).toInt(), (textY / scale).toInt(), color = Color.WHITE, scale = scale)
+
+                if (entry.settings.isNotEmpty()) {
+                    val size = rowH / 3
+                    val right = x + width
+                    val bottom = top + rowH
+                    for (i in 0 until size) {
+                        Render2D.drawRect(ctx,right - (i + 1),bottom - size + i,i + 1, height = 1)
+                    }
+                }
             }
         }
 

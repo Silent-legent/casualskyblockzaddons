@@ -1,14 +1,58 @@
 package com.cbza.net.utility
 
+import com.cbza.net.config.config
+
 object ColorCatalog {
 
-    // Mod themes
-    // --- Main ---
-    const val UNSELECTED1 = 0xFF1A1A1A.toInt()
-    const val SELECTED1 = 0xFF162E26.toInt()
-    const val UNSELECTED_HOVER1 = 0xFF2A2A2A.toInt()
-    const val SELECTED_HOVER1 = 0xFF1E3A30.toInt()
-    const val LINECOLOR1 = 0xFF1D9E75.toInt()
+    class Theme(
+        val unselected: Int,
+        val selected: Int,
+        val unselectedHover: Int,
+        val selectedHover: Int,
+        val line: Int
+    )
+
+    val CONFIG_THEMES: LinkedHashMap<String, Theme> = linkedMapOf(
+        "Mint" to Theme(
+            unselected = 0xFF1A1A1A.toInt(),
+            selected = 0xFF162E26.toInt(),
+            unselectedHover = 0xFF2A2A2A.toInt(),
+            selectedHover = 0xFF1E3A30.toInt(),
+            line = 0xFF1D9E75.toInt()
+        ),
+        "Sky" to Theme(
+            unselected = 0xFF1A1A1A.toInt(),
+            selected = 0xFF16262E.toInt(),
+            unselectedHover = 0xFF2A2A2A.toInt(),
+            selectedHover = 0xFF1E303A.toInt(),
+            line = 0xFF3B9DFF.toInt()
+        ),
+    )
+
+    val CONFIG_UI: List<String> get() = CONFIG_THEMES.keys.toList()   // feeds the dropdown
+
+    // fun theme(name: String): Theme = UI_THEME[name] ?: UI_THEME.values.first()
+
+    val ACCENTS: LinkedHashMap<String, Int> = linkedMapOf(
+        "Mint" to 0xFF1BA37A.toInt(),
+        "Sky" to 0xFF3B9DFF.toInt(),
+        "Sunset" to 0xFFFF7A45.toInt(),
+        "Violet" to 0xFF9B6BFF.toInt(),
+        "Rose" to 0xFFFF5C8A.toInt(),
+        "Gold" to 0xFFFFC53D.toInt()
+    )
+
+    fun accent(name: String): Int = ACCENTS[name] ?: ACCENTS.values.first()
+
+    private val current: Theme
+        get() = CONFIG_THEMES[config.mod.configTheme] ?: CONFIG_THEMES.values.first()
+
+    val UNSELECTED: Int get() = current.unselected
+    val SELECTED: Int get() = current.selected
+    val UNSELECTED_HOVER: Int get() = current.unselectedHover
+    val SELECTED_HOVER: Int get() = current.selectedHover
+    val LINECOLOR: Int get() = current.line
+
 
 
     // Solid
