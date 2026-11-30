@@ -1,4 +1,5 @@
 # Contributing to CasualSkyblockZAddons
+Terms like "the Mod" and "the Author" are defined in LICENSE.
 
 Contributions are welcome! Fork the repo, make your change on a branch, and
 open a pull request.
