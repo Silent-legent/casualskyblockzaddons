@@ -5,13 +5,13 @@
 	"name": "casualskyblockzaddons",
 	"description": "A small QOL mod, mainly filling the gaps from not having Skyblocker!",
 	"authors": [
-		"Silent_Legent.!"
+		"Silent-Legent"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://modrinth.com/mod/casualskyblockzaddons",
+		"sources": "https://github.com/Silent-legent/casualskyblockzaddons"
 	},
-	"license": "GPL-3.0-only",
+	"license": "All-Rights-Reserved",
 	"icon": "assets/casualskyblockzaddons/icon.png",
 	"environment": "*",
 	"entrypoints": {
