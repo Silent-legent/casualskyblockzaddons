@@ -12,7 +12,7 @@ By submitting a contribution (pull request, patch, or anything else), you
 grant Silent-legent a perpetual, worldwide, non-exclusive, royalty-free,
 irrevocable license to use, copy, modify, publish, distribute and
 sublicense your contribution, as part of the Mod or otherwise, under the
-current project license or any other license he chooses in the future.
+current project license or any other license the Author chooses in the future.
 This stays in effect even if you stop contributing or your contribution is
 later removed.
 
