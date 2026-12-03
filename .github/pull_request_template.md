@@ -1,0 +1,1 @@
+- [ ] I have read CONTRIBUTING.md and agree to its terms.
