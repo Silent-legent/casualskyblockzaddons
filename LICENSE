@@ -5,14 +5,20 @@ This software and associated documentation files for CasualSkyblockZAddons
 (the "Mod") are the exclusive property of Silent-legent (the "Author"),
 except for third-party components (see section 6).
 
+"Official sources" means the Author's Modrinth page, the official GitHub
+repository and its releases. The "official project pages" are
+https://github.com/Silent-legent/casualskyblockzaddons and https://modrinth.com/mod/casualskyblockzaddons.
+
 1. PERMITTED USE
-You may download and use the Mod solely for personal, non-commercial
-gameplay purposes, from official sources authorized by the Author. You may
+You may download and use the Mod solely for personal, non-commercial use (including playing on multiplayer servers),
+from official sources authorized by the Author. You may
 make videos or streams that show the Mod, as long as you do not distribute
 the Mod itself.
 
 You may include the Mod in a modpack, provided that:
- a) you include the original, unmodified file as released by the Author;
+ a) you include the original, unmodified file as released by the Author,
+    or reference it through a download link or manifest that fetches that
+    file from an official source;
  b) the modpack contains substantial other content, and is not just a
     repackaging of the Mod;
  c) you credit the Author and link to the official project page;
@@ -37,7 +43,7 @@ The Author may withdraw any permission granted in this license for a
 specific person, modpack or project at any time, by written notice
 (including a message, an issue on GitHub, or a takedown request to the
 platform hosting it). After notice, you must remove the Mod from that
-modpack or project within 14 days. If you break any condition of this
+modpack or project within 14 days. Notice takes effect when it is sent. If you break any condition of this
 license, your permission ends immediately, without notice.
 
 5. OLDER VERSIONS
@@ -57,3 +63,8 @@ AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE MOD OR THE USE OR OTHER DEALINGS IN
 THE MOD.
+
+8. GENERAL
+If any part of this license is found invalid, the rest stays in effect.
+Sections 3, 4, 6, 7 and this section continue to apply after your
+permission ends.
