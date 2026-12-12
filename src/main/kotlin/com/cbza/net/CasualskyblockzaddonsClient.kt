@@ -24,6 +24,8 @@ import com.cbza.net.feature.rift.PuffKillAnnouncer
 import com.cbza.net.feature.slayers.SlayerXpTracker
 import com.cbza.net.config.ModConfig
 import com.cbza.net.feature.farming.PestKillTimer
+import com.cbza.net.feature.mining.shafts.ShaftPity
+import com.cbza.net.utility.chat.ChatHistory
 
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.fabricmc.api.ClientModInitializer
@@ -39,10 +41,12 @@ class CasualskyblockzaddonsClient : ClientModInitializer {
 		// Evaluated at startup to register EventBus subscribers
 		SkyblockApiBridge
 
-		PowderChestSolver
+
 		NucleusMap
 		MiningAbilityTracker
 		WishingCompassSolver
+		PowderChestSolver
+		ShaftPity
 		PingGlide
 		MimicChest
 		PestKillTimer
@@ -50,6 +54,7 @@ class CasualskyblockzaddonsClient : ClientModInitializer {
 		SlayerXpTracker
 		currentVersion
 		FirstLogin
+		ChatHistory
 
 		Astrum
 

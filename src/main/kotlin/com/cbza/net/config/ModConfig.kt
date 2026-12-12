@@ -23,11 +23,14 @@ class ModConfig {
 		var popup = PopupState()
 		var panelOrder: MutableList<String> = mutableListOf()
 		var hudLayerOrder: MutableList<String> = mutableListOf(
-			"ability_announcer",
-			"puff_kill_announcer",
-			"commission_display",
-			"nucleus_map",
-			"player_inventory",
+			"abilityAnnouncer",
+			"puffKillAnnouncer",
+			"CommissionDisplay",
+			"ShaftPity",
+			"PestTimer",
+			"NucleusMap",
+			"PlayerInventory",
+			"ChatSorting"
 		)
 	}
 
@@ -54,6 +57,15 @@ class ModConfig {
 		var playerInventoryPos = HudPosition(-1,  -1, 1.0f)
 
 		var hideActionBarStats = true
+
+		var currentChatPos = HudPosition(0, 313, 1.0f)
+		var chatSorting = false
+		var systemMessages = true
+		var forceChatChannel = false
+		var maxHistory = 100
+		var cycleKeyUp = 0
+		var cycleKeyDown = 0
+		var cycleKeyBack = 0
 	}
 
 	class Mining {
@@ -71,6 +83,9 @@ class ModConfig {
 
 		var powderChestSolver = true
 		var powderChestYOffset = 0.0
+
+		var shaftPity = false
+		var shaftPityPos = HudPosition(0,  142, 1.0f)
 	}
 
 	class Dungeons {
@@ -84,13 +99,13 @@ class ModConfig {
 
 	class Farming {
 		var PestKillTimer = true
-		var pestKillTimerPos = HudPosition(100, 50, 2.0f)
+		var pestKillTimerPos = HudPosition(-1, -1, 2.0f)
 		var spawnIntervalSeconds = 135
 	}
 
 	class Rift {
 		var puffKillAnnouncer = false
-		var puffKillAnnouncerPos = HudPosition(-1,  -1, 1.0f)
+		var puffKillAnnouncerPos = HudPosition(-1,  -1, 3.5f)
 	}
 
 	companion object {

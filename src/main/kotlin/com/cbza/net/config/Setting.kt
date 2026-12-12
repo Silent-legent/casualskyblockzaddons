@@ -1,9 +1,14 @@
 package com.cbza.net.config
 
+import com.cbza.net.api.cushion.MouseButtonEvent
 import com.cbza.net.api.cushion.RenderContext
+import com.cbza.net.api.cushion.isLeftClick
+import com.cbza.net.api.cushion.isRightClick
+import com.cbza.net.api.cushion.keyDisplayName
 import com.cbza.net.api.cushion.mc
 import com.cbza.net.api.cushion.screen
 import com.cbza.net.utility.ColorCatalog
+import com.cbza.net.utility.chat.ChatKeybinds
 import com.cbza.net.utility.rendering.Render2D
 import com.cbza.net.utility.rendering.Render2D.width
 import java.awt.Color
@@ -266,21 +271,36 @@ class KeybindSetting(
 
     private var listening = false
 
-    override fun click(mouseX: Int, x: Int, w: Int) {
+    private fun startListening() {
         listening = true
+        active = this
+    }
+
+    private fun stopListening() {
+        listening = false
+        if (active === this) active = null
+    }
+
+    override fun click(mouseX: Int, x: Int, w: Int) {
+        startListening()
     }
 
     override fun keyPressed(keyCode: Int): Boolean {
         if (!listening) return false
-        if (keyCode != ESC) setter(keyCode)   // Esc = cancel, anything else = bind it
-        listening = false
+        when (keyCode) {
+            ESC -> {}
+            BACKSPACE -> setter(0)
+            else -> setter(keyCode)
+        }
+        if (keyCode != ESC) ModConfig.save()
+        stopListening()
         return true
     }
 
     override fun charTyped(c: Char): Boolean = listening
 
     override fun onFocusLost() {
-        listening = false                     // clicking elsewhere cancels
+        stopListening()
     }
 
     override fun draw(ctx: RenderContext, x: Int, y: Int, w: Int, h: Int, hovered: Boolean) {
@@ -291,19 +311,41 @@ class KeybindSetting(
 
     companion object {
         private const val ESC = 41
+        private const val BACKSPACE = 42
+
+        private var active: KeybindSetting? = null
+
+        fun handleMouse(event: MouseButtonEvent): Boolean {
+            val target = active ?: return false
+            if (event.isLeftClick() || event.isRightClick()) return false
+            target.setter(ChatKeybinds.MOUSE_OFFSET + event.button())
+            ModConfig.save()
+            target.stopListening()
+            return true
+        }
+
+        fun cancelListening() {
+            active?.stopListening()
+        }
 
         fun keyName(code: Int): String = when (code) {
-            in 4..29 -> ('A' + (code - 4)).toString()
+            in 4..29 -> keyDisplayName(code)
             in 30..38 -> ('1' + (code - 30)).toString()
             39 -> "0"
             in 58..69 -> "F${code - 57}"
             in 89..97 -> "Num${code - 88}"
-            98 -> "Num0"
-            40 -> "Enter"
             42 -> "Backspace"
             43 -> "Tab"
             44 -> "Space"
             53 -> "Grave"
+            57 -> "Caps Lock"
+            74 -> "Home"
+            75 -> "Page Up"
+            76 -> "Delete"
+            77 -> "End"
+            78 -> "Page Down"
+            98 -> "Num0"
+            40 -> "Enter"
             79 -> "Right"
             80 -> "Left"
             81 -> "Down"
@@ -315,6 +357,7 @@ class KeybindSetting(
             229 -> "RShift"
             230 -> "RAlt"
             -1, 0 -> "None"
+            in ChatKeybinds.MOUSE_OFFSET..(ChatKeybinds.MOUSE_OFFSET + 31) -> "Mouse ${code - ChatKeybinds.MOUSE_OFFSET}"
             else -> "Key $code"
         }
     }

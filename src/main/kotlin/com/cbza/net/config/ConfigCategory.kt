@@ -29,8 +29,8 @@ class ConfigCategory(val name: String) {
 		return this
 	}
 
-	fun toggleSetting(label: String, property: KMutableProperty0<Boolean>): ConfigCategory {
-		entries.last().settings.add(ToggleSetting(label, { property.get() }, { property.set(it) }))
+	fun toggleSetting(label: String, property: KMutableProperty0<Boolean>, onChange: (() -> Unit)? = null): ConfigCategory {
+		entries.last().settings.add(ToggleSetting(label, { property.get() }, { property.set(it); onChange?.invoke() }))
 		return this
 	}
 

@@ -21,6 +21,52 @@ import com.cbza.net.user_interface.UiButton
 
 import net.minecraft.util.ARGB
 
+private class HudElement(
+    val name: String,
+    val position: () -> ModConfig.HudPosition,
+    val enabled: () -> Boolean,
+    val previewText: String,
+    val color: Int
+)
+
+private val textElements = listOf(
+    HudElement(
+        "ChatSorting",
+        { config.general.currentChatPos },
+        { config.general.chatSorting },
+        "All Chat",
+        ColorCatalog.GREEN
+    ),
+    HudElement(
+        "abilityAnnouncer",
+        { config.mining.miningAbilityAnnouncerPos },
+        { config.mining.miningAbilityAnnouncer},
+        "Maniac Miner Ready",
+        ColorCatalog.GREEN
+    ),
+    HudElement(
+        "ShaftPity",
+        { config.mining.shaftPityPos },
+        { config.mining.shaftPity },
+        "§fGlacite Mineshafts:§f §7289§f/§a2,000",
+        ColorCatalog.WHITE
+    ),
+    HudElement(
+        "PestTimer",
+        { config.farming.pestKillTimerPos },
+        { config.farming.PestKillTimer },
+        "Pest Spawning",
+        ColorCatalog.RED
+    ),
+    HudElement(
+        "puffKillAnnouncer",
+        { config.rift.puffKillAnnouncerPos },
+        { config.rift.puffKillAnnouncer },
+        "Kill Puff!",
+        ColorCatalog.RED
+    )
+)
+
 class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
 
     private data class HudBounds(val x: Int, val y: Int, val w: Int, val h: Int) {
@@ -31,65 +77,71 @@ class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
         resetPositions()
     }
 
+    private fun reset(pos: ModConfig.HudPosition, default: ModConfig.HudPosition) {
+        pos.x = default.x
+        pos.y = default.y
+        pos.scale = default.scale
+    }
+
     private fun resetPositions() {
-        config.misc.hudLayerOrder = mutableListOf("commission_display", "puff_kill_announcer", "ability_announcer", "nucleus_map", "player_inventory", "Pest_Timer")
+        val defaults = ModConfig()
+        config.misc.hudLayerOrder = defaults.misc.hudLayerOrder
 
-        // --- General ---
-        config.general.playerInventoryPos.x = -1
-        config.general.playerInventoryPos.y = -1
-        config.general.playerInventoryPos.scale = 1.0f
-
-        // --- Mining ---
-        config.mining.nucleusMapPos.x = 0
-        config.mining.nucleusMapPos.y = 0
-        config.mining.nucleusMapPos.scale = 1.0f
-
-        config.mining.miningAbilityAnnouncerPos.x = -1
-        config.mining.miningAbilityAnnouncerPos.y = -1
-        config.mining.miningAbilityAnnouncerPos.scale = 3.5f
-
-        config.mining.commissionDisplayPos.x = 0
-        config.mining.commissionDisplayPos.y = 100
-        config.mining.commissionDisplayPos.scale = 1.0f
-
-        // --- Farming ---
-        config.farming.pestKillTimerPos.x = -1
-        config.farming.pestKillTimerPos.y = -1
-        config.farming.pestKillTimerPos.scale = 3.5f
-
-        // --- Rift ---
-        config.rift.puffKillAnnouncerPos.x = -1
-        config.rift.puffKillAnnouncerPos.y = -1
-        config.rift.puffKillAnnouncerPos.scale = 3.5f
+        reset(config.general.playerInventoryPos, defaults.general.playerInventoryPos)
+        reset(config.general.currentChatPos, defaults.general.currentChatPos)
+        reset(config.mining.nucleusMapPos, defaults.mining.nucleusMapPos)
+        reset(config.mining.miningAbilityAnnouncerPos, defaults.mining.miningAbilityAnnouncerPos)
+        reset(config.mining.commissionDisplayPos, defaults.mining.commissionDisplayPos)
+        reset(config.mining.shaftPityPos, defaults.mining.shaftPityPos)
+        reset(config.farming.pestKillTimerPos, defaults.farming.pestKillTimerPos)
+        reset(config.rift.puffKillAnnouncerPos, defaults.rift.puffKillAnnouncerPos)
 
         ModConfig.save()
     }
 
-    private fun getBounds(name: String): HudBounds? {
+    private fun positionFor(name: String): ModConfig.HudPosition? {
+        val element = textElements.find { it.name == name }
+        if (element != null) {
+            return element.position()
+        }
         return when (name) {
-            // --- Gnereal ---
-            "player_inventory" -> {
+
+            "PlayerInventory" -> config.general.playerInventoryPos
+            "NucleusMap" -> config.mining.nucleusMapPos
+            "CommissionDisplay" -> config.mining.commissionDisplayPos
+
+            else -> null
+        }
+    }
+
+
+    private fun getBounds(name: String): HudBounds? {
+        val element = textElements.find { it.name == name }
+        if (element != null) {
+            val text = element.previewText
+            val pos = element.position()
+
+            val scale = pos.scale
+            val w = (this.font.width(text) * scale).toInt()
+            val h = (10 * scale).toInt()
+            val x = if (pos.x == -1) (width - w) / 2 else pos.x
+            val y = if (pos.y == -1) height / 3 else pos.y
+            return HudBounds(x, y, w, h)
+        }
+
+        return when (name) {
+            "PlayerInventory" -> {
                 val scale = config.general.playerInventoryPos.scale
                 val inventorysizeWidth = ((COLUMS * SLOT_SIZE + MARGIN) * scale).toInt()
                 val inventorySizeHight = ((ROWS * SLOT_SIZE + MARGIN) * scale).toInt()
                 val (x, y) = InventoryHudOverlay.getDefaultPosition()
                 HudBounds(x, y, inventorysizeWidth, inventorySizeHight)
             }
-            // --- Mining ---
-            "nucleus_map" -> {
+            "NucleusMap" -> {
                 val mapSize = (100 * config.mining.nucleusMapPos.scale).toInt()
                 HudBounds(config.mining.nucleusMapPos.x, config.mining.nucleusMapPos.y, mapSize, mapSize)
             }
-            "ability_announcer" -> {
-                val text = "Maniac Miner Ready!"
-                val scale = config.mining.miningAbilityAnnouncerPos.scale
-                val w = (this.font.width(text) * scale).toInt()
-                val h = (10 * scale).toInt()
-                val x = if (config.mining.miningAbilityAnnouncerPos.x == -1) (width - w) / 2 else config.mining.miningAbilityAnnouncerPos.x
-                val y = if (config.mining.miningAbilityAnnouncerPos.y == -1) height / 3 else config.mining.miningAbilityAnnouncerPos.y
-                HudBounds(x, y, w, h)
-            }
-            "commission_display" -> {
+            "CommissionDisplay" -> {
                 val fakeCommissions = listOf(
                     "Sludge slayer: 74.5% ",
                     "Yog slayer: 25%",
@@ -102,26 +154,6 @@ class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
                 val h = (fakeCommissions.size * lineHeight * scale).toInt()
                 val x = if (config.mining.commissionDisplayPos.x == -1) (width - w) / 2 else config.mining.commissionDisplayPos.x
                 val y = if (config.mining.commissionDisplayPos.y == -1) height / 3 else config.mining.commissionDisplayPos.y
-                HudBounds(x, y, w, h)
-            }
-            // --- Farming ---
-            "Pest_Timer" -> {
-                val text = "Pest Spawning"
-                val scale = config.farming.pestKillTimerPos.scale
-                val w = (this.font.width(text) * scale).toInt()
-                val h = (10 * scale).toInt()
-                val x = if (config.farming.pestKillTimerPos.x == -1) (width - w) / 2 else config.farming.pestKillTimerPos.x
-                val y = if (config.farming.pestKillTimerPos.y == -1) height / 3 else config.farming.pestKillTimerPos.y
-                HudBounds(x, y, w, h)
-            }
-            // --- Rift ---
-            "puff_kill_announcer" -> {
-                val text = "Kill Puffs!"
-                val scale = config.rift.puffKillAnnouncerPos.scale
-                val w = (this.font.width(text) * scale).toInt()
-                val h = (10 * scale).toInt()
-                val x = if (config.rift.puffKillAnnouncerPos.x == -1) (width - w) / 2 else config.rift.puffKillAnnouncerPos.x
-                val y = if (config.rift.puffKillAnnouncerPos.y == -1) height / 3 else config.rift.puffKillAnnouncerPos.y
                 HudBounds(x, y, w, h)
             }
             else -> null
@@ -151,10 +183,26 @@ class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
 
         for (name in config.misc.hudLayerOrder) {
             val bounds = getBounds(name) ?: continue
+            val element = textElements.find { it.name == name }
+
+            if (element != null) {
+                if (element.enabled()) {
+                    val scale = element.position().scale
+                    val text = element.previewText
+                    val color = element.color
+
+                    drawEditorBox(context, bounds.x, bounds.y, bounds.w, bounds.h)
+
+                    context.pose().pushMatrix()
+                    context.pose().scale(scale, scale)
+                    context.text(this.font, text, (bounds.x / scale).toInt(), (bounds.y / scale).toInt(), ARGB.opaque(color), true)
+                    context.pose().popMatrix()
+                }
+                continue
+            }
 
             when (name) {
-                // --- General ---
-                "player_inventory" -> {
+                "PlayerInventory" -> {
                     if (config.general.playerInventory) {
                         val player = Minecraft.getInstance().player ?: continue
                         val scale = config.general.playerInventoryPos.scale
@@ -183,10 +231,8 @@ class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
                         context.pose().popMatrix()
                     }
                 }
-                // Inventory Display alr rendered.
-
                 // --- Mining ---
-                "nucleus_map" -> {
+                "NucleusMap" -> {
                     if (config.mining.nucleusMap) {
                         drawEditorBox(context, bounds.x, bounds.y, bounds.w, bounds.h)
 
@@ -215,20 +261,7 @@ class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
                         context.pose().popMatrix()
                     }
                 }
-                "ability_announcer" -> {
-                    if (config.mining.miningAbilityAnnouncer) {
-                        val text = "Maniac Miner Ready!"
-                        val scale = config.mining.miningAbilityAnnouncerPos.scale
-
-                        drawEditorBox(context, bounds.x, bounds.y, bounds.w, bounds.h)
-
-                        context.pose().pushMatrix()
-                        context.pose().scale(scale, scale)
-                        context.text(this.font, text, (bounds.x / scale).toInt(), (bounds.y / scale).toInt(), ARGB.opaque(ColorCatalog.GREEN), true)
-                        context.pose().popMatrix()
-                    }
-                }
-                "commission_display" -> {
+                "CommissionDisplay" -> {
                     if (config.mining.commissionsDisplay) {
                         val fakeCommissions = listOf(
                             "Sludge slayer: 74.5% ",
@@ -267,34 +300,6 @@ class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
                             val valueColor = ColorCatalog.lerpColor(ColorCatalog.RED, ColorCatalog.GREEN, progress)
                             context.text(this.font, value, valueX, lineY, valueColor, true)
                         }
-                        context.pose().popMatrix()
-                    }
-                }
-                // --- farming ---
-                "Pest_Timer" -> {
-                    if (config.farming.PestKillTimer) {
-                        val text =  "Pest spawning!"
-                        val scale = config.farming.pestKillTimerPos.scale
-
-                        drawEditorBox(context, bounds.x, bounds.y, bounds.w, bounds.h)
-
-                        context.pose().pushMatrix()
-                        context.pose().scale(scale, scale)
-                        context.text(this.font, text, (bounds.x / scale).toInt(), (bounds.y / scale).toInt(), ARGB.opaque(ColorCatalog.RED), true)
-                        context.pose().popMatrix()
-                    }
-                }
-                // --- Rift ---
-                "puff_kill_announcer" -> {
-                    if (config.rift.puffKillAnnouncer) {
-                        val text = "Kill Puff!"
-                        val scale = config.rift.puffKillAnnouncerPos.scale
-
-                        drawEditorBox(context, bounds.x, bounds.y, bounds.w, bounds.h)
-
-                        context.pose().pushMatrix()
-                        context.pose().scale(scale, scale)
-                        context.text(this.font, text, (bounds.x / scale).toInt(), (bounds.y / scale).toInt(), ARGB.opaque(ColorCatalog.RED), true)
                         context.pose().popMatrix()
                     }
                 }
@@ -338,23 +343,19 @@ class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
 
         val mx = event.x().toInt()
         val my = event.y().toInt()
+        if (event.isLeftClick() && resetButton.click(mx, my)) return true
 
         for (name in HudLayerManager.hitOrder()) {
             val bounds = getBounds(name) ?: continue
             if (bounds.contains(mx, my)) {
+                val pos = positionFor(name) ?: continue
+                pos.x = bounds.x
+                pos.y = bounds.y
+
                 draggingElement = name
                 dragOffsetX = mx - bounds.x
                 dragOffsetY = my - bounds.y
 
-                when (name) {
-                    "player_inventory" -> { config.general.playerInventoryPos.x = bounds.x; config.general.playerInventoryPos.y = bounds.y }
-                    "nucleus_map" -> { config.mining.nucleusMapPos.x = bounds.x; config.mining.nucleusMapPos.y = bounds.y }
-                    "ability_announcer" -> { config.mining.miningAbilityAnnouncerPos.x = bounds.x; config.mining.miningAbilityAnnouncerPos.y = bounds.y }
-                    "commission_display" -> { config.mining.commissionDisplayPos.x = bounds.x; config.mining.commissionDisplayPos.y = bounds.y }
-                    "Pest_Timer" -> { config.farming.pestKillTimerPos.x = bounds.x; config.farming.pestKillTimerPos.y = bounds.y }
-                    "puff_kill_announcer" -> { config.rift.puffKillAnnouncerPos.x = bounds.x; config.rift.puffKillAnnouncerPos.y = bounds.y }
-
-                }
                 return true
             }
         }
@@ -364,35 +365,11 @@ class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
     override fun mouseDragged(event: MouseButtonEvent, dragX: Double, dragY: Double): Boolean {
         val mx = event.x().toInt()
         val my = event.y().toInt()
+        val pos = positionFor(draggingElement ?: return true) ?: return true
 
-        if (event.isLeftClick() && resetButton.click(mx, my)) return true
+        pos.x = mx - dragOffsetX
+        pos.y = my - dragOffsetY
 
-        when (draggingElement) {
-            "player_inventory" -> {
-                config.general.playerInventoryPos.x = mx - dragOffsetX
-                config.general.playerInventoryPos.y = my - dragOffsetY
-            }
-            "nucleus_map" -> {
-                config.mining.nucleusMapPos.x = mx - dragOffsetX
-                config.mining.nucleusMapPos.y = my - dragOffsetY
-            }
-            "ability_announcer" -> {
-                config.mining.miningAbilityAnnouncerPos.x = mx - dragOffsetX
-                config.mining.miningAbilityAnnouncerPos.y = my - dragOffsetY
-            }
-            "commission_display" -> {
-                config.mining.commissionDisplayPos.x = mx - dragOffsetX
-                config.mining.commissionDisplayPos.y = my - dragOffsetY
-            }
-            "Pest_Timer" -> {
-                config.farming.pestKillTimerPos.x = mx - dragOffsetX
-                config.farming.pestKillTimerPos.y = my - dragOffsetY
-            }
-            "puff_kill_announcer" -> {
-                config.rift.puffKillAnnouncerPos.x = mx - dragOffsetX
-                config.rift.puffKillAnnouncerPos.y = my - dragOffsetY
-            }
-        }
         return true
     }
 
@@ -408,15 +385,17 @@ class HudEditorScreen : Screen(ChatComponent.literal("HUD Editor")) {
         val target = elementAt(mx, my) ?: return false
         val delta = scrollY.toFloat() * 0.1f
 
-        when (target) {
-            "player_inventory" -> config.general.playerInventoryPos.scale = (config.general.playerInventoryPos.scale + delta).coerceIn(0.5f, 6.0f)
-            "nucleus_map" -> config.mining.nucleusMapPos.scale = (config.mining.nucleusMapPos.scale + delta).coerceIn(0.3f, 3.0f)
-            "ability_announcer" -> config.mining.miningAbilityAnnouncerPos.scale = (config.mining.miningAbilityAnnouncerPos.scale + delta).coerceIn(1.0f, 6.0f)
-            "commission_display" -> config.mining.commissionDisplayPos.scale = (config.mining.commissionDisplayPos.scale + delta).coerceIn(1.0f, 6.0f)
-            "Pest_Timer" -> config.farming.pestKillTimerPos.scale = (config.farming.pestKillTimerPos.scale + delta).coerceIn(1.0f, 6.0f)
-            "puff_kill_announcer" -> config.rift.puffKillAnnouncerPos.scale = (config.rift.puffKillAnnouncerPos.scale + delta).coerceIn(1.0f, 6.0f)
-
+        val pos = positionFor(target) ?: return true
+        val min = when (target) {
+            "PlayerInventory" -> 0.5f
+            "ChatSorting" -> 0.5f
+            "NucleusMap" -> 0.3f
+            else -> 1.0f
         }
+        val max = if (target == "NucleusMap") 3.0f else 6.0f
+
+        pos.scale = (pos.scale + delta).coerceIn( min, max )
+
         return true
     }
 

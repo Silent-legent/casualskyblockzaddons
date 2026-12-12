@@ -7,6 +7,7 @@ object TabListReader {
     private val MINING_SPEED_REGEX = Regex("""Mining Speed:\s*[^\d]*([\d,]+)""")
     private val SERVER_REGEX = Regex("""Server:\s*(\S+)""")
     private val COMMISSION_REGEX = Regex("""^.+:\s*(\d+(\.\d+)?%|DONE)$""")
+    private val SHAFT_REGEX = Regex("""Glacite Mineshafts:\s*([\d,]+)""")
 
     fun getLines(): List<String> {
         val mc = Minecraft.getInstance()
@@ -54,5 +55,11 @@ object TabListReader {
         val line = findLine("Cooldown:") ?: return null
         val match = Regex("$Cooldown:\\s*(.*)", RegexOption.IGNORE_CASE).find(line) ?: return null
         return match.groupValues[1].trim()
+    }
+
+    fun getShaftPity(): Int? {
+        val line = findLine("Glacite Mineshafts:") ?: return null
+        val match = SHAFT_REGEX.find(line) ?: return null
+        return match.groupValues[1].replace(",", "").toIntOrNull()
     }
 }

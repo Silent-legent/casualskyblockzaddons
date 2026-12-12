@@ -22,8 +22,8 @@ object currentVersion {
     var updateMessageSent = false
 
     // val gameVersion = "26.1.2" todo: add to message.
-    val currentVersionNumber = 7
-    val currentVersionName = "1.1.0"
+    val currentVersionNumber = 8
+    val currentVersionName = "1.4"
 
     val latestVersion = "https://raw.githubusercontent.com/Silent-legent/casualskyblockzaddons/refs/heads/main/Version"
 

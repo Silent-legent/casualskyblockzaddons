@@ -13,7 +13,7 @@ import com.cbza.net.api.cushion.isLeftClick
 import com.cbza.net.api.cushion.setScreen
 import com.cbza.net.user_interface.UiButton
 import com.cbza.net.utility.ColorCatalog
-
+import com.cbza.net.utility.chat.rebuildChat
 
 class ConfigScreen(parent: Screen?) : Screen(ChatComponent.literal("CasualSkyblockzAddons")) {
 
@@ -53,6 +53,7 @@ class ConfigScreen(parent: Screen?) : Screen(ChatComponent.literal("CasualSkyblo
 	}
 
 	override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
+		if (KeybindSetting.handleMouse(event)) return true
 
 		val clickX = event.x.toInt()
 		val clickY = event.y.toInt()
@@ -180,6 +181,7 @@ class ConfigScreen(parent: Screen?) : Screen(ChatComponent.literal("CasualSkyblo
 				"Settings for custom themes"
 			)
             .dropdown("Config theme", config.mod::configTheme, ColorCatalog.CONFIG_UI)
+
 			.toggle("Test", config.mod::theme, "Showcase of every setting element")
 			.intSetting("intSetting", config.mod::testSlider, 0, 60, unit = " U")
 			.intSetting("with step", config.mod::testSliderStep, 0, 60, 5, unit = " U")
@@ -210,6 +212,18 @@ class ConfigScreen(parent: Screen?) : Screen(ChatComponent.literal("CasualSkyblo
 				config.general::hideActionBarStats,
 				"Removes the stats in your action bar."
 			)
+			.toggle(
+				"Chat Sorting",
+				config.general::chatSorting,
+				"Allows u to view only specific chats."
+			)
+			.intSetting("MaxHistory", config.general::maxHistory, 100, 1000, 50, unit = " M")
+			.toggleSetting("Server Message", config.general::systemMessages, onChange = { rebuildChat() })
+			.toggleSetting("Force Chat", config.general::forceChatChannel)
+			.spacer(1)
+			.keybind("Cycle Up", config.general::cycleKeyUp)
+			.keybind("Cycle Down", config.general::cycleKeyDown)
+			.keybind("Show All", config.general::cycleKeyBack)
 
 		val dungeons = ConfigCategory("Dungeons")
 			.toggle(
@@ -253,6 +267,11 @@ class ConfigScreen(parent: Screen?) : Screen(ChatComponent.literal("CasualSkyblo
 				"Commission Display",
 				config.mining::commissionsDisplay,
 				"Show your curent commissions and there progression."
+			)
+			.toggle(
+				"Shaft Pity Display",
+				config.mining::shaftPity,
+				"Shows your pity progression for spawning shafts."
 			)
 		val rift = ConfigCategory("Rift")
 			.toggle(
@@ -418,6 +437,11 @@ class ConfigScreen(parent: Screen?) : Screen(ChatComponent.literal("CasualSkyblo
 	}
 
 	override fun isPauseScreen(): Boolean = false
+
+	override fun onClose() {
+		KeybindSetting.cancelListening()
+		super.onClose()
+	}
 }
 class PanelState(var x: Int = 0, var y: Int = 0, var folded: Boolean = false, var scale: Float = 1f)
 class PopupState(var feature: String? = null, var x: Int = -1, var y: Int = -1)

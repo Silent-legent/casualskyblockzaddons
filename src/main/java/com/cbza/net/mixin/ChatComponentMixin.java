@@ -17,8 +17,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ChatComponent.class)
 public class ChatComponentMixin {
 
-    @Inject(method = "addMessage", at = @At("HEAD"))
+    @Inject(method = "addMessage", at = @At("HEAD"), cancellable = true)
     private void onAddMessage(Component message, MessageSignature signature, GuiMessageSource source, GuiMessageTag tag, CallbackInfo ci) {
-        EventBus.INSTANCE.post(new ChatEvent(message));
+        ChatEvent event = new ChatEvent(message);
+        EventBus.INSTANCE.post(event);
+        if (event.isCancelled()) {
+            ci.cancel();
+        }
     }
 }

@@ -8,7 +8,6 @@ import com.cbza.net.api.cushion.mc
 import com.cbza.net.api.cushion.screen
 
 import com.cbza.net.utility.ColorCatalog
-import net.minecraft.client.Minecraft
 
 object InventoryHudOverlay {
 
@@ -42,7 +41,6 @@ object InventoryHudOverlay {
         if (!ModConfig.get().general.playerInventory) return
         if (!isInGameUi()) return
 
-        val mc = Minecraft.getInstance()
         val player = mc.player ?: return
 
         val scale = config.general.playerInventoryPos.scale
@@ -53,7 +51,7 @@ object InventoryHudOverlay {
         graphics.pose().translate(x.toFloat(), y.toFloat())
         graphics.pose().scale(scale, scale)
 
-        // todo: add option to change background to dif color * Isue for a future update.
+        // todo: add option to change background to dif color * Issue for a future update.
         graphics.fill(0, 0, COLUMS * SLOT_SIZE + MARGIN, ROWS * SLOT_SIZE + MARGIN, ColorCatalog.TRANSLUCENT_BLACK)
 
         for (row in 0 until ROWS) {
