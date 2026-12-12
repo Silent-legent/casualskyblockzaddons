@@ -51,6 +51,6 @@
 
 * **luckkytigger;** Project owner.
 * [**Eclipse-5214;**](https://github.com/Eclipse-5214/stella) Creator of stella; Thank u so much for all the support/help along the way.
-* [**Saotzuri;**](https://github.com/SkyblockOverhaul/SBO) Creator of **SBO**; Thank u so Much for recoding my mod in korl when i started out.
+* [**Saotzuri;**](https://github.com/SkyblockOverhaul/SBO) Creator of **SBO**; Thank u so Much for recoding my mod in kotl when i started out.
 * [**Revvilon;**](https://github.com/Revvilon/PingOffsetMiner) Creator oF **PingOffsetMiner**: Thank u so much for helping with ping detection. [Ping ofset miner is higely inspired by him!]
 * **Artificial Intelligence;** For making it much easier to get into coding/learning, we stil have a long way to go.
