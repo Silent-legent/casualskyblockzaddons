@@ -80,7 +80,7 @@ object MiningAbilityTracker {
     private var wasOnMiningIsland = false
 
     fun onAbilityUsed(chatMessage: String) {
-        if (!ModConfig.get().mining.miningAbilityAnnouncer) return
+        if (!config.mining.miningAbilityAnnouncer) return
         if (System.currentTimeMillis() - lastServerJoinTime < STARTUP_GRACE_MS) return
         val match = abilityNames.firstOrNull { chatMessage.contains(it) } ?: return
         activeAbilityName = match
@@ -92,7 +92,7 @@ object MiningAbilityTracker {
     }
 
     fun onAbilityReady(chatMessage: String) {
-        if (!ModConfig.get().mining.miningAbilityAnnouncer) return
+        if (!config.mining.miningAbilityAnnouncer) return
         if (System.currentTimeMillis() - lastServerJoinTime < STARTUP_GRACE_MS) return
         if (!waitingForReady) return
         if (activeAbilityName.isEmpty()) return
@@ -104,11 +104,11 @@ object MiningAbilityTracker {
     }
 
     fun tick() {
+        if (!config.mining.miningAbilityAnnouncer) return reset()
         val onMiningIsland = miningIslands.any { it.inIsland() }
         if (wasOnMiningIsland && !onMiningIsland) reset()
         wasOnMiningIsland = onMiningIsland
         if (!onMiningIsland) return
-        if (!ModConfig.get().mining.miningAbilityAnnouncer) return
         if (!waitingForReady) return
 
         if (!gotTimeFromTab && System.currentTimeMillis() - abilityUsedTime > TAB_READ_DELAY_MS) {

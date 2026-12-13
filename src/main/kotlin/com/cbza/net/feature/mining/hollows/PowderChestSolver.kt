@@ -3,6 +3,7 @@ package com.cbza.net.feature.mining.hollows
 import com.cbza.net.api.astrum.Astrum
 import com.cbza.net.api.cushion.mc
 import com.cbza.net.config.ModConfig
+import com.cbza.net.config.config
 import com.cbza.net.event.EventBus
 import com.cbza.net.event.events.ChatEvent
 import com.cbza.net.event.events.ParticleEvent
@@ -52,7 +53,7 @@ object PowderChestSolver {
 	private const val PARTICLE_WINDOW_MS = 60000L
 
 	private fun render() {
-		if (!ModConfig.get().mining.powderChestSolver) return
+		if (config.mining.powderChestSolver) return
 		val positions = getActiveChestPositions()
 		if (positions.isEmpty()) return
 
@@ -67,14 +68,14 @@ object PowderChestSolver {
 	}
 
 	fun onChestSpawn() {
-		if (!ModConfig.get().mining.powderChestSolver) return
+		if (!config.mining.powderChestSolver) return
 		if (!SkyBlockIsland.CRYSTAL_HOLLOWS.inIsland()) return
 		expectingChest = true
 		expectingChestTime = System.currentTimeMillis()
 	}
 
 	fun handleParticle(x: Double, y: Double, z: Double) {
-		if (!ModConfig.get().mining.powderChestSolver) return
+		if (!config.mining.powderChestSolver) return
 		if (!SkyBlockIsland.CRYSTAL_HOLLOWS.inIsland()) return
 		if (!expectingChest) return
 
@@ -86,7 +87,7 @@ object PowderChestSolver {
 
 		if (isRecentlyMining()) return // actively swinging - almost certainly a mining crit, not a chest hint
 
-		val adjustedY = y + ModConfig.get().mining.powderChestYOffset
+		val adjustedY = y + config.mining.powderChestYOffset
 		val key = "${Math.round(x)},${Math.round(adjustedY)},${Math.round(z)}"
 		activeChests[key] = Vec3(x, adjustedY, z)
 		chestExpireTimes[key] = now + PARTICLE_POINT_LIFETIME_MS

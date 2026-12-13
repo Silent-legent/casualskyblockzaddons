@@ -3,9 +3,11 @@ package com.cbza.net.feature.farming
 import com.cbza.net.api.cushion.RenderContext
 import com.cbza.net.api.cushion.mc
 import com.cbza.net.config.ModConfig
+import com.cbza.net.config.config
 import com.cbza.net.event.EventBus
 import com.cbza.net.event.events.ChatEvent
 import com.cbza.net.event.events.TickEvent
+import com.cbza.net.feature.rift.PuffKillAnnouncer.gravityTime
 import com.cbza.net.utility.ColorCatalog
 import com.cbza.net.utility.TabListReader.getPestCooldown
 import net.minecraft.sounds.SoundEvents
@@ -39,8 +41,9 @@ object PestKillTimer {
     private fun onGarden() = SkyBlockIsland.GARDEN.inIsland()
 
     private fun tick() {
-        if (!onGarden()) {
+        if (!config.farming.PestKillTimer || !onGarden()) {
             state = PestState.UNKNOWN
+            popupMessage = null
             return
         }
         if (tabCooldown > 0) tabCooldown--
@@ -77,7 +80,7 @@ object PestKillTimer {
     }
 
     private fun showPopup(text: String, durationMs: Long) {
-        if (!ModConfig.get().farming.PestKillTimer) return
+        if (!config.farming.PestKillTimer) return
 
         popupMessage = text
         popupExpireTime = System.currentTimeMillis() + durationMs
@@ -100,11 +103,10 @@ object PestKillTimer {
     }
 
     fun render(graphics: RenderContext) {
-        val cfg = ModConfig.get().farming
-        if (!cfg.PestKillTimer) return
+        if (!config.farming.PestKillTimer) return
 
         val popup = getActivePopup() ?: return
-        val pos = cfg.pestKillTimerPos
+        val pos = config.farming.pestKillTimerPos
         val scale = pos.scale
 
         val textWidth = (mc.font.width(popup) * scale).toInt()

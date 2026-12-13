@@ -2,6 +2,7 @@ package com.cbza.net.feature.mining.hollows.map
 
 import com.cbza.net.api.cushion.mc
 import com.cbza.net.config.ModConfig
+import com.cbza.net.config.config
 import com.cbza.net.feature.mining.hollows.map.NucleusMap.markOdawaUnreliable
 import com.cbza.net.utility.TabListReader
 import com.cbza.net.event.EventBus
@@ -71,11 +72,13 @@ object WishingCompassSolver {
     private var compassJustShattered = false
 
     fun onCompassUsed() {
+        if (!config.mining.nucleusMap) return
+        if (!NucleusMap.inCrystalHollows) return
         compassJustShattered = true
     }
 
     fun handleParticle(x: Double, y: Double, z: Double) {
-        if (!ModConfig.get().mining.nucleusMap) return
+        if (!config.mining.nucleusMap) return
         if (!NucleusMap.inCrystalHollows) return
 
         val now = System.currentTimeMillis()
@@ -104,7 +107,6 @@ object WishingCompassSolver {
     }
 
     private fun finishTrail() {
-
         val points = currentTrail.toList()
         val origin = trailOrigin
         currentTrail.clear()
@@ -163,7 +165,7 @@ object WishingCompassSolver {
     }
 
     fun onKingsScentGranted() {
-        if (!ModConfig.get().mining.nucleusMap) return
+        if (!config.mining.nucleusMap) return
         if (!NucleusMap.inCrystalHollows) return
 
         kingsScentExpiresAt = System.currentTimeMillis() + KINGS_CENT_DURATION_MS

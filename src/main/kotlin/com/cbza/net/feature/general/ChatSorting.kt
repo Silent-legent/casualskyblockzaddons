@@ -32,10 +32,15 @@ fun getChannel(message: String): ChatSorting {
     return ChatSorting.SYSTEM
 }
 
-fun setChannel(channel: ChatSorting) {
-    currentChannel = channel
-    rebuildChat()
-}
+    fun setChannel(channel: ChatSorting) {
+        if (!config.general.chatSorting) {
+            currentChannel = ChatSorting.ALL
+            rebuildChat()
+            return
+        }
+        currentChannel = channel
+        rebuildChat()
+    }
 
 fun cycleChannelUp() {
     val tabs = ChatSorting.entries.filter { it != ChatSorting.SYSTEM }

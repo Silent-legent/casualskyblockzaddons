@@ -8,8 +8,6 @@ import com.cbza.net.feature.general.currentChannel
 import com.cbza.net.feature.general.cycleChannelBack
 import com.cbza.net.feature.general.cycleChannelDown
 import com.cbza.net.feature.general.cycleChannelUp
-import com.cbza.net.utility.chat.ChatKeybinds.MOUSE_OFFSET
-import com.cbza.net.utility.chat.ChatKeybinds.handleCode
 
 object ChatKeybinds {
     const val MOUSE_OFFSET = 1000

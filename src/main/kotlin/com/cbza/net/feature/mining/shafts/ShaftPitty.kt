@@ -6,11 +6,13 @@ import com.cbza.net.api.cushion.mc
 import com.cbza.net.utility.ColorCatalog
 import com.cbza.net.utility.TabListReader
 import net.minecraft.util.ARGB
+import tech.thatgravyboat.skyblockapi.api.location.SkyBlockAreas
 
 object ShaftPity {
 
     fun render(graphics: RenderContext) {
         if (!config.mining.shaftPity) return
+        if (!SkyBlockAreas.BASECAMP.inArea() && SkyBlockAreas.GLACITE_TUNNELS.inArea() && SkyBlockAreas.GREAT_LAKE.inArea()) return
 
         val pity = TabListReader.getShaftPity() ?: return
 

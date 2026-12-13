@@ -38,7 +38,7 @@ object InventoryHudOverlay {
     }
 
     fun render(graphics: RenderContext) {
-        if (!ModConfig.get().general.playerInventory) return
+        if (!config.general.playerInventory) return
         if (!isInGameUi()) return
 
         val player = mc.player ?: return

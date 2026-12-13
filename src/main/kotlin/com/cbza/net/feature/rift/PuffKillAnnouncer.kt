@@ -8,6 +8,7 @@ import com.cbza.net.event.events.TickEvent
 import com.cbza.net.utility.ColorCatalog
 import com.cbza.net.api.cushion.RenderContext
 import com.cbza.net.api.cushion.mc
+import com.cbza.net.config.config
 
 import net.minecraft.client.Minecraft
 import net.minecraft.sounds.SoundEvents
@@ -91,6 +92,10 @@ object PuffKillAnnouncer {
     var tickCounter = 0
 
     fun tick() {
+        if (!config.rift.puffKillAnnouncer) {
+            gravityTime = 0
+            return
+        }
         tickCounter++
         if (tickCounter >= 20) {
             tickCounter = 0
@@ -137,14 +142,13 @@ object PuffKillAnnouncer {
     }
 
     fun render(graphics: RenderContext) {
-        val mcr = ModConfig.get().rift
-        if (!mcr.puffKillAnnouncer) return
+        if (!config.rift.puffKillAnnouncer) return
 
         val popup = getActivePopup() ?: return
         val mc = Minecraft.getInstance()
-        val startX = mcr.puffKillAnnouncerPos.x
-        val startY = mcr.puffKillAnnouncerPos.x
-        val scale = mcr.puffKillAnnouncerPos.scale
+        val startX = config.rift.puffKillAnnouncerPos.x
+        val startY = config.rift.puffKillAnnouncerPos.y
+        val scale = config.rift.puffKillAnnouncerPos.scale
 
         graphics.pose().pushMatrix()
         graphics.pose().scale(scale, scale)
@@ -154,5 +158,7 @@ object PuffKillAnnouncer {
 
         val color = ColorCatalog.RED
         graphics.text(mc.font, popup, ux, uy, color, true)
+
+        graphics.pose().popMatrix()
     }
 }

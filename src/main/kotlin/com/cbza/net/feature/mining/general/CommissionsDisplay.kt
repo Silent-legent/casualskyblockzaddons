@@ -7,6 +7,7 @@ import com.cbza.net.utility.TabListReader
 import com.cbza.net.api.cushion.RenderContext
 import com.cbza.net.api.cushion.mc
 import com.cbza.net.api.cushion.screen
+import com.cbza.net.config.config
 
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockIsland
 
@@ -17,27 +18,20 @@ object CommissionsDisplay {
         SkyBlockIsland.CRYSTAL_HOLLOWS,
         SkyBlockIsland.MINESHAFT,
     )
-    private var wasOnMiningIsland = false
-
     val commissionPattern = Regex("""(.+): (\d+(?:\.\d+)?%|DONE)""")
 
     fun render(graphics: RenderContext) {
-            val onMiningIsland = miningIslands.any { it.inIsland() }
-            if (wasOnMiningIsland && !onMiningIsland) reset()
-            wasOnMiningIsland = onMiningIsland
-            if (!onMiningIsland) return
+        if (!config.mining.commissionsDisplay) return
 
-            val mcm = ModConfig.get().mining
-            if (!mcm.commissionsDisplay) return
-
-        if (screen is HudEditorScreen) return
+        val onMiningIsland = miningIslands.any { it.inIsland() }
+        if (!onMiningIsland) return
 
         val lines = TabListReader.getCommissionLines()
         if (lines.isEmpty()) return
 
-        val startX = mcm.commissionDisplayPos.x
-        val startY = mcm.commissionDisplayPos.y
-        val scale = mcm.commissionDisplayPos.scale
+        val startX = config.mining.commissionDisplayPos.x
+        val startY = config.mining.commissionDisplayPos.y
+        val scale = config.mining.commissionDisplayPos.scale
         val lineHeight = 10
         val nameColor = ColorCatalog.WHITE
 
@@ -76,6 +70,4 @@ object CommissionsDisplay {
 
             graphics.pose().popMatrix()
         }
-    fun reset() {
-    }
 }

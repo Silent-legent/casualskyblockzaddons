@@ -14,6 +14,7 @@ object ShortCommands {
             // --- farming ---
             registerWarp(dispatcher, "barn", "barn")
             registerWarp(dispatcher, "garden", "garden")
+            registerWarp(dispatcher, "trapper", "trapper", "trevor")
             // --- foraging ---
             registerWarp(dispatcher, "park", "park")
             registerWarp(dispatcher, "galatea", "galatea", "moonglade")
@@ -28,6 +29,7 @@ object ShortCommands {
             registerWarp(dispatcher, "mines", "mines", "dwarven")
             registerWarp(dispatcher, "camp", "camp")
             registerWarp(dispatcher, "nucleus", "cn", "nuc")
+            registerWarp(dispatcher, "forge", "forge")
             // --- Fishing ---
             registerWarp(dispatcher, "atoll", "lotus", "atoll")
             // --- Extra ---

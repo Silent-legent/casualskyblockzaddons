@@ -12,14 +12,14 @@ import com.cbza.net.feature.rift.PuffKillAnnouncer
 
 object HudLayers {
     private val renderers: Map<String, (RenderContext) -> Unit> = mapOf(
-        "ability_announcer"  to MiningAbilityTracker::render,
-        "ChatSorting" to ::render,
-        "puff_kill_announcer" to PuffKillAnnouncer::render,
-        "commission_display" to CommissionsDisplay::render,
-        "shaft_pity" to ShaftPity::render,
-        "nucleus_map"        to NucleusMap::render,
-        "player_inventory" to InventoryHudOverlay::render,
-        "Pest_Timer" to PestKillTimer::render,
+        "abilityAnnouncer"  to MiningAbilityTracker::render,
+        "ChatSorting"       to ::render,
+        "puffKillAnnouncer" to PuffKillAnnouncer::render,
+        "CommissionDisplay" to CommissionsDisplay::render,
+        "ShaftPity"         to ShaftPity::render,
+        "NucleusMap"        to NucleusMap::render,
+        "PlayerInventory"  to InventoryHudOverlay::render,
+        "PestTimer"        to PestKillTimer::render,
     )
 
     fun renderAll(graphics: RenderContext) {

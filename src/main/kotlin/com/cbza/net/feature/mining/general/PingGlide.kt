@@ -14,6 +14,7 @@ import com.cbza.net.event.EventBus
 import com.cbza.net.event.events.TickEvent
 import com.cbza.net.event.events.RenderEvent
 import com.cbza.net.api.cushion.mc
+import com.cbza.net.config.config
 
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.client.Minecraft
@@ -59,7 +60,7 @@ object PingGlide {
     )
 
     private fun render() {
-        if (!ModConfig.get().mining.pingGlide) return
+        if (!config.mining.pingGlide) return
         if (!_isCurrentlyMining) return
         val blockPos = _currentBlockPos ?: return
 
@@ -89,7 +90,6 @@ object PingGlide {
     }
 
     private fun startMiningTimer(pos: BlockPos) {
-        val mc = Minecraft.getInstance()
         val blockMatch = MiningBlock.currentlyActiveBlocks.firstOrNull {
             it.blocks.contains(mc.level?.getBlockState(pos)?.block)
         } ?: return
@@ -124,7 +124,7 @@ object PingGlide {
     fun getCurrentBlockPos(): BlockPos? = _currentBlockPos
 
     fun tick() {
-        if (!ModConfig.get().mining.pingGlide) return
+        if (!config.mining.pingGlide) return
         if (!isEligibleIsland()) {
             _isCurrentlyMining = false
             return
@@ -169,7 +169,6 @@ object PingGlide {
     }
 
     private fun isBreakingBlock(): Boolean {
-        val mc = Minecraft.getInstance()
         return mc.options.keyAttack.isDown && mc.hitResult is BlockHitResult
     }
 
