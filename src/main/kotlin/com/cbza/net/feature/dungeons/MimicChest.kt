@@ -3,6 +3,7 @@ package com.cbza.net.feature.dungeons
 import com.cbza.net.api.astrum.Astrum
 import com.cbza.net.api.cushion.mc
 import com.cbza.net.config.ModConfig
+import com.cbza.net.config.config
 import com.cbza.net.event.EventBus
 import com.cbza.net.event.events.ChatEvent
 import com.cbza.net.event.events.TickEvent
@@ -35,7 +36,7 @@ object MimicChest {
     private var clearChestsDelay = 0
 
     private fun render() {
-        if (!ModConfig.get().dungeons.mimicChest) return
+        if (!config.dungeons.mimicChest) return
         val positions = getMimicChestPositions()
         if (positions.isEmpty()) return
 
@@ -49,7 +50,7 @@ object MimicChest {
     }
 
     fun tick() {
-        if (!ModConfig.get().dungeons.mimicChest) {
+        if (!config.dungeons.mimicChest) {
             reset()
             return
         }
@@ -67,12 +68,12 @@ object MimicChest {
         }
 
         tickCounter++
-        if (tickCounter < ModConfig.get().dungeons.mimicChestCheckTimer) return
+        if (tickCounter < config.dungeons.mimicChestCheckTimer) return
         tickCounter = 0
 
         val player = mc.player ?: return
         val level = mc.level ?: return
-        val radius = ModConfig.get().dungeons.mimicChestRadius
+        val radius = config.dungeons.mimicChestRadius
         val center = player.blockPosition()
 
         for (x in -radius..radius) {

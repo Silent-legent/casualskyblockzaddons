@@ -1,11 +1,14 @@
 package com.cbza.net.feature.general
 
 import com.cbza.net.config.ModConfig
+import com.cbza.net.config.config
 import com.cbza.net.utility.ColorCatalog
 import net.minecraft.core.component.DataComponents
 import net.minecraft.world.item.ItemStack
 
 object RarityBackground {
+
+    @JvmField var drawingHotbar = false
 
     private val rarityColorCache: MutableMap<List<String>, Int> = HashMap()
 
@@ -17,6 +20,7 @@ object RarityBackground {
 
     fun getRarityColor(itemStack: ItemStack?, x: Int, y: Int): Int {
         if (!ModConfig.get().general.showRarityBackgrounds) return -1
+        if (drawingHotbar && !config.general.showRarityHotbar ) return -1
 
         val key = slotKey(x, y)
 
@@ -105,3 +109,6 @@ object RarityBackground {
     private fun isDyedLore(lines: List<String>): Boolean =
         lines.any { it.contains("Dyed") }
 }
+
+// TODO 3: in getRarityColor, return -1 when we're drawing the hotbar
+//         AND the player turned it off

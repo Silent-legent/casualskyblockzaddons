@@ -26,9 +26,6 @@ object ChatHistory {
                 if (!isVisible(stored)) event.isCancelled = true
             }
         }
-        EventBus.subscribe<ServerJoinEvent> {
-            cycleChannelBack()
-        }
     }
 }
 

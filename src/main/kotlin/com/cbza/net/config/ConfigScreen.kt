@@ -202,6 +202,8 @@ class ConfigScreen(parent: Screen?) : Screen(ChatComponent.literal("CasualSkyblo
 				"Colors item backgrounds based on their rarity."
 			)
 			.intSetting("Color memory", config.general::rarityBackgroundTolerance, 0, 60, unit = " T")
+			.toggleSetting("show in hotbar", config.general::showRarityHotbar)
+
 			.toggle(
 				"Inventory overlay",
 				config.general::playerInventory,

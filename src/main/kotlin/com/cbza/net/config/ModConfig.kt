@@ -51,6 +51,7 @@ class ModConfig {
 
 	class General {
 		var showRarityBackgrounds = true
+		var showRarityHotbar = true
 		var rarityBackgroundTolerance = 35
 
 		var playerInventory = false

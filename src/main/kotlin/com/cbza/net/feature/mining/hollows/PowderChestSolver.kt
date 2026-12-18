@@ -53,7 +53,7 @@ object PowderChestSolver {
 	private const val PARTICLE_WINDOW_MS = 60000L
 
 	private fun render() {
-		if (config.mining.powderChestSolver) return
+		if (!config.mining.powderChestSolver) return
 		val positions = getActiveChestPositions()
 		if (positions.isEmpty()) return
 

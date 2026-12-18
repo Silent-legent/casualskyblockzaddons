@@ -24,6 +24,7 @@ import com.cbza.net.feature.rift.PuffKillAnnouncer
 import com.cbza.net.feature.slayers.SlayerXpTracker
 import com.cbza.net.config.ModConfig
 import com.cbza.net.feature.farming.PestKillTimer
+import com.cbza.net.feature.general.NpcNames
 import com.cbza.net.feature.mining.shafts.ShaftPity
 import com.cbza.net.utility.chat.ChatHistory
 
@@ -55,6 +56,7 @@ class CasualskyblockzaddonsClient : ClientModInitializer {
 		currentVersion
 		FirstLogin
 		ChatHistory
+		NpcNames.loadBundled()
 
 		Astrum
 

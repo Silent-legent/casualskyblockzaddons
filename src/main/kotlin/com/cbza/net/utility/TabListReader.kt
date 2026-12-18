@@ -1,6 +1,7 @@
 package com.cbza.net.utility
 
-import net.minecraft.client.Minecraft
+import com.cbza.net.api.cushion.mc
+import kotlin.text.trim
 
 object TabListReader {
 
@@ -10,7 +11,6 @@ object TabListReader {
     private val SHAFT_REGEX = Regex("""Glacite Mineshafts:\s*([\d,]+)""")
 
     fun getLines(): List<String> {
-        val mc = Minecraft.getInstance()
         return mc.connection?.onlinePlayers
             ?.mapNotNull { it.tabListDisplayName?.string }
             ?: emptyList()
@@ -62,4 +62,13 @@ object TabListReader {
         val match = SHAFT_REGEX.find(line) ?: return null
         return match.groupValues[1].replace(",", "").toIntOrNull()
     }
+}
+
+private val USERNAME_REGEX = Regex("""\w{3,16}""")
+
+fun getPlayerNames(): List<String> {
+    return mc.connection?.onlinePlayers
+        ?.map { it.profile.name }
+        ?.filter { USERNAME_REGEX.matches(it) }
+        ?: emptyList()
 }
